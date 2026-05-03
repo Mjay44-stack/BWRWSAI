@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | BWRWSAI</title>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2>BWRWSAI Admin</h2>
+            <ul class="nav-menu">
+                <li class="nav-item active">Consumer Management</li>
+                <li class="nav-item">Usage Reports</li>
+                <li class="nav-item" onclick="location.href='index.html'" style="margin-top: auto; color: #ef4444;">Logout</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 30px;">
+                <h1>Consumer Management</h1>
+                <p>Manage resident accounts and system access.</p>
+            </header>
+
+            <div class="card">
+                <h3>Register New Consumer</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 15px; align-items: end;">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" id="res-name" placeholder="Ex: Juan Dela Cruz" style="width: 100%;">
+                    </div>
+                    <div>
+                        <label>Zone/Address</label>
+                        <input type="text" id="res-address" placeholder="Ex: Zone 4, Batangas City" style="width: 100%;">
+                    </div>
+                    <button class="submit-btn" onclick="registerConsumer()">Register</button>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 25px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 2px solid var(--border-color);">
+                            <th style="padding: 15px;">Name</th>
+                            <th style="padding: 15px;">Address</th>
+                            <th style="padding: 15px;">Status</th>
+                            <th style="padding: 15px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="master-list-body"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script>
+        function registerConsumer() {
+            const name = document.getElementById('res-name').value;
+            const addr = document.getElementById('res-address').value;
+            if(!name || !addr) return alert("Please fill details");
+            let data = JSON.parse(localStorage.getItem('bwrwsai_data')) || [];
+            data.push({ id: Date.now(), name, address: addr, status: 'Active' });
+            localStorage.setItem('bwrwsai_data', JSON.stringify(data));
+            loadList();
+            document.getElementById('res-name').value = '';
+            document.getElementById('res-address').value = '';
+        }
+        function loadList() {
+            const data = JSON.parse(localStorage.getItem('bwrwsai_data')) || [];
+            document.getElementById('master-list-body').innerHTML = data.map(r => 
+                `<tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 15px;">${r.name}</td>
+                    <td style="padding: 15px;">${r.address}</td>
+                    <td style="padding: 15px;"><span style="color: green;">● ${r.status}</span></td>
+                    <td style="padding: 15px;"><button onclick="deleteRes(${r.id})" style="color: #ef4444; border: none; background: none; cursor: pointer;">Delete</button></td>
+                </tr>`
+            ).join('');
+        }
+        function deleteRes(id) {
+            let data = JSON.parse(localStorage.getItem('bwrwsai_data')).filter(r => r.id !== id);
+            localStorage.setItem('bwrwsai_data', JSON.stringify(data));
+            loadList();
+        }
+        loadList();
+    </script>
+</body>
+</html>

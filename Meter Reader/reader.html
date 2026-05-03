@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BWRWSAI | Professional Reader Dashboard</title>
+    <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-top">
+            <div class="sidebar-header">
+                <h2>BWRWSAI</h2>
+                <small>Utility Management</small>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-item active">📊 Meter Reading</a>
+                <a href="#" class="nav-item" onclick="openSettingsModal()">⚙ Account Settings</a>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-profile-box">
+                <img id="display-photo" src="0dffa7be-1c3f-4441-b6c3-610058515618.jpg" alt="Profile">
+                <div class="user-info">
+                    <p id="current-user-name">Mark Joseph</p>
+                    <span>System Reader</span>
+                </div>
+            </div>
+            <a href="../Signup/index.html" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="content-header">
+            <div>
+                <h1>Billing & Metering</h1>
+                <p class="subtitle">Manage water consumption for <b>Banaba West</b></p>
+            </div>
+            <span id="date-now" class="date-display"></span>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <label>Assigned Zone</label>
+                <div class="stat-value">Zone 8</div>
+            </div>
+            <div class="stat-card">
+                <label>Current Water Rate</label>
+                <div id="display-rate" class="stat-value">₱0.00 / m³</div>
+            </div>
+        </div>
+
+        <section class="data-section">
+            <div class="section-header">
+                <h3>Consumer List</h3>
+                <input type="text" id="search-input" placeholder="Search resident or serial..." onkeyup="filterTable()">
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Resident / Serial</th>
+                            <th>Status</th>
+                            <th>Connection</th>
+                            <th>Current Billing</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reader-list-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Account Settings Modal (Requirement 1.2 & 2.3) -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h3>Account Management</h3>
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="edit-name">
+            </div>
+            <div class="input-group">
+                <label>Update Profile Picture</label>
+                <input type="file" id="edit-photo-file" accept="image/*">
+            </div>
+            <div class="input-group">
+                <label>New Password</label>
+                <input type="password" id="edit-pass" placeholder="Leave blank to keep current">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-confirm" onclick="saveAccountSettings()">Update Profile</button>
+                <button class="btn-close" onclick="closeSettingsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meter Input Modal (Requirement 4.1) -->
+    <div id="reading-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h3>Input Meter Reading</h3>
+            <p id="target-name" style="font-weight: bold; color: var(--primary);"></p>
+            <div class="input-group">
+                <label>Current Reading (m³)</label>
+                <input type="number" id="meter-input" placeholder="0.00">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-confirm" onclick="saveReading()">Submit Reading</button>
+                <button class="btn-close" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="reader.js"></script>
+</body>
+</html>
